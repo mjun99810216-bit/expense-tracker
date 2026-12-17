@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>记账本</title>
+<style>
+  body { font-family: sans-serif; max-width: 400px; margin: 40px auto; padding: 0 16px; }
+  input, select, button { padding: 10px; font-size: 16px; margin: 4px 0; }
+  button { background: #222; color: #fff; border: none; border-radius: 8px; cursor: pointer; }
+  li { padding: 8px 0; border-bottom: 1px solid #eee; }
+</style>
+</head>
+<body>
+  <h1>记账本</h1>
+  <input id="name" placeholder="花在哪了，比如午饭">
+  <input id="amount" type="number" placeholder="金额">
+  <select id="category">
+    <option>吃饭</option>
+    <option>交通</option>
+    <option>购物</option>
+    <option>其他</option>
+  </select>
+  <button id="add">记一笔</button>
+  <p>总计：<span id="total">0</span> 元</p>
+  <ul id="list"></ul>
+
+<script>
+const nameInput = document.getElementById("name");
+const amountInput = document.getElementById("amount");
+const categoryInput = document.getElementById("category");
+const list = document.getElementById("list");
+const totalEl = document.getElementById("total");
+
+let expenses = JSON.parse(localStorage.getItem("expenses") || "[]");
+
+function render() {
+  list.innerHTML = "";
+  let total = 0;
+  for (const e of expenses) {
+    total = total + e.amount;
+    const li = document.createElement("li");
+    li.textContent = e.name + " · " + e.category + " · " + e.amount + " 元";
+    list.appendChild(li);
+  }
+  totalEl.textContent = total;
+}
+
+document.getElementById("add").addEventListener("click", function () {
+  const name = nameInput.value.trim();
+  const amount = Number(amountInput.value);
+  if (name === "" || !(amount > 0)) {
+    alert("名字不能为空，金额要填大于 0 的数字");
+    return;
+  }
+  expenses.push({ name: name, amount: amount, category: categoryInput.value });
+  localStorage.setItem("expenses", JSON.stringify(expenses));
+  nameInput.value = "";
+  amountInput.value = "";
+  render();
+});
+render();
+</script>
+</body>
+</html>
