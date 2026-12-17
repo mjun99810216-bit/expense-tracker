@@ -4,10 +4,58 @@
 <meta charset="UTF-8">
 <title>记账本</title>
 <style>
-  body { font-family: sans-serif; max-width: 400px; margin: 40px auto; padding: 0 16px; }
-  input, select, button { padding: 10px; font-size: 16px; margin: 4px 0; }
-  button { background: #222; color: #fff; border: none; border-radius: 8px; cursor: pointer; }
-  li { padding: 8px 0; border-bottom: 1px solid #eee; }
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 32px 16px;
+  background: #f6f7f9;
+  color: #222;
+}
+h1 { font-size: 28px; margin: 0 0 20px; }
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  margin: 6px 0;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+}
+button#add {
+  background: #222;
+  color: #fff;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+p { margin: 10px 0; color: #555; }
+p span { color: #222; font-weight: bold; }
+#stats { font-size: 14px; }
+ul { list-style: none; padding: 0; }
+li {
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 8px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+li button {
+  width: auto;
+  padding: 6px 12px;
+  margin: 0;
+  font-size: 14px;
+  color: #c0392b;
+  border: 1px solid #f0d5d1;
+  background: #fdf3f2;
+  cursor: pointer;
+}
+li button:hover {
+  background: #f0d5d1;
+}
 </style>
 </head>
 <body>
