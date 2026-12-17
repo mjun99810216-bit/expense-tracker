@@ -22,6 +22,7 @@
   </select>
   <input id="date" type="date">
   <button id="add">记一笔</button>
+  <input id="search" placeholder="搜索记录，比如午饭">
   <p>总计：<span id="total">0</span> 元</p>
   <p>今日：<span id="todayTotal">0</span> 元</p>
   <p>本月：<span id="monthTotal">0</span> 元</p>
@@ -36,6 +37,8 @@ const list = document.getElementById("list");
 const totalEl = document.getElementById("total");
 const dateInput = document.getElementById("date");
 dateInput.value = new Date().toISOString().slice(0, 10);
+const searchInput = document.getElementById("search");
+searchInput.addEventListener("input", render);
 
 let expenses = JSON.parse(localStorage.getItem("expenses") || "[]");
 
@@ -44,10 +47,12 @@ function render() {
   let total = 0;
   const totals = {};
   const today = new Date().toISOString().slice(0, 10);
-  let todayTotal = 0;
   const thisMonth = today.slice(0, 7);
+  let todayTotal = 0;
   let monthTotal = 0;
-  expenses.forEach(function (e, index) {
+  const keyword = searchInput.value.trim();
+
+  for (const e of expenses) {
     total = total + e.amount;
     totals[e.category] = (totals[e.category] || 0) + e.amount;
     if (e.date === today) {
@@ -55,6 +60,12 @@ function render() {
     }
     if (e.date && e.date.slice(0, 7) === thisMonth) {
       monthTotal = monthTotal + e.amount;
+    }
+  }
+
+  expenses.forEach(function (e, index) {
+    if (keyword !== "" && !e.name.includes(keyword)) {
+      return;
     }
     const li = document.createElement("li");
     li.textContent = e.name + " · " + e.category + " · " + e.amount + " 元 ";
@@ -70,6 +81,7 @@ function render() {
     li.appendChild(del);
     list.appendChild(li);
   });
+
   totalEl.textContent = total;
   document.getElementById("todayTotal").textContent = todayTotal;
   document.getElementById("monthTotal").textContent = monthTotal;
