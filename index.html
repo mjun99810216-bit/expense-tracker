@@ -36,12 +36,22 @@ let expenses = JSON.parse(localStorage.getItem("expenses") || "[]");
 function render() {
   list.innerHTML = "";
   let total = 0;
-  for (const e of expenses) {
-    total = total + e.amount;
-    const li = document.createElement("li");
-    li.textContent = e.name + " · " + e.category + " · " + e.amount + " 元";
-    list.appendChild(li);
-  }
+expenses.forEach(function (e, index) {
+  total = total + e.amount;
+  const li = document.createElement("li");
+  li.textContent = e.name + " · " + e.category + " · " + e.amount + " 元 ";
+  const del = document.createElement("button");
+  del.textContent = "删除";
+  del.addEventListener("click", function () {
+    expenses = expenses.filter(function (item, i) {
+      return i !== index;
+    });
+    localStorage.setItem("expenses", JSON.stringify(expenses));
+    render();
+  });
+  li.appendChild(del);
+  list.appendChild(li);
+});
   totalEl.textContent = total;
 }
 
