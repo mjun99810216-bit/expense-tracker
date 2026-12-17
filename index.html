@@ -22,6 +22,7 @@
   </select>
   <button id="add">记一笔</button>
   <p>总计：<span id="total">0</span> 元</p>
+  <p id="stats"></p>
   <ul id="list"></ul>
 
 <script>
@@ -36,23 +37,30 @@ let expenses = JSON.parse(localStorage.getItem("expenses") || "[]");
 function render() {
   list.innerHTML = "";
   let total = 0;
-expenses.forEach(function (e, index) {
-  total = total + e.amount;
-  const li = document.createElement("li");
-  li.textContent = e.name + " · " + e.category + " · " + e.amount + " 元 ";
-  const del = document.createElement("button");
-  del.textContent = "删除";
-  del.addEventListener("click", function () {
-    expenses = expenses.filter(function (item, i) {
-      return i !== index;
+  const totals = {};
+  expenses.forEach(function (e, index) {
+    total = total + e.amount;
+    totals[e.category] = (totals[e.category] || 0) + e.amount;
+    const li = document.createElement("li");
+    li.textContent = e.name + " · " + e.category + " · " + e.amount + " 元 ";
+    const del = document.createElement("button");
+    del.textContent = "删除";
+    del.addEventListener("click", function () {
+      expenses = expenses.filter(function (item, i) {
+        return i !== index;
+      });
+      localStorage.setItem("expenses", JSON.stringify(expenses));
+      render();
     });
-    localStorage.setItem("expenses", JSON.stringify(expenses));
-    render();
+    li.appendChild(del);
+    list.appendChild(li);
   });
-  li.appendChild(del);
-  list.appendChild(li);
-});
   totalEl.textContent = total;
+  const parts = [];
+  for (const c in totals) {
+    parts.push(c + " " + totals[c] + " 元");
+  }
+  document.getElementById("stats").textContent = parts.join(" · ");
 }
 
 document.getElementById("add").addEventListener("click", function () {
